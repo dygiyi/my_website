@@ -1,0 +1,1046 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#070715" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="description" content="دروازه‌ای مرموز برای انتخاب دورهمی دوستان" />
+  <title>آستانه‌ی انتخاب‌های ممنوعه</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #070715;
+      --ink: #fbf8ff;
+      --muted: #bbb5d6;
+      --gold: #ffe2a1;
+      --pink: #ff8edc;
+      --cyan: #8cecff;
+      --violet: #b49aff;
+      --mx: 0;
+      --my: 0;
+    }
+    * { box-sizing: border-box; }
+    html { min-height: 100%; scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+      color: var(--ink);
+      font-family: Vazirmatn, Tahoma, Arial, sans-serif;
+      background:
+        radial-gradient(ellipse at 50% -18%, rgba(116,76,205,.43), transparent 49%),
+        radial-gradient(ellipse at 8% 78%, rgba(35,119,180,.19), transparent 39%),
+        radial-gradient(ellipse at 95% 58%, rgba(177,50,157,.15), transparent 37%),
+        linear-gradient(180deg, #09091d 0%, #080817 55%, #050510 100%);
+      perspective: 1300px;
+    }
+    button, input { font: inherit; }
+    button { -webkit-tap-highlight-color: transparent; }
+    #universe {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    .nebula {
+      position: fixed;
+      z-index: 0;
+      width: 44vw;
+      height: 44vw;
+      min-width: 280px;
+      min-height: 280px;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: .14;
+      pointer-events: none;
+      animation: nebulaDrift 18s ease-in-out infinite alternate;
+    }
+    .nebula.one { top: 4%; left: -18%; background: #815cff; }
+    .nebula.two { right: -20%; bottom: 3%; background: #ef58c9; animation-delay: -8s; }
+    @keyframes nebulaDrift { to { transform: translate3d(7vw, -4vh, 0) scale(1.16); } }
+
+    .wrap {
+      position: relative;
+      z-index: 1;
+      width: min(1120px, 92%);
+      margin: 0 auto;
+      padding: 38px 0 32px;
+      transform-style: preserve-3d;
+    }
+    .hero { text-align: center; transform-style: preserve-3d; }
+    .topline {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 4px;
+      color: var(--gold);
+      font-size: 13px;
+      letter-spacing: .7px;
+      text-shadow: 0 0 18px rgba(255,226,161,.55);
+    }
+    .spark { display: inline-block; animation: sparkPulse 2.6s ease-in-out infinite; }
+    .spark:last-child { animation-delay: -1.3s; }
+    @keyframes sparkPulse { 50% { transform: scale(.65) rotate(45deg); opacity: .45; } }
+
+    .portal-stage {
+      position: relative;
+      width: 190px;
+      height: 178px;
+      margin: 0 auto 5px;
+      display: grid;
+      place-items: center;
+      perspective: 700px;
+      transform-style: preserve-3d;
+      transform: translateZ(55px);
+    }
+    .portal-shadow {
+      position: absolute;
+      bottom: 10px;
+      width: 152px;
+      height: 27px;
+      border-radius: 50%;
+      background: rgba(92,63,191,.48);
+      filter: blur(18px);
+      transform: rotateX(72deg) translateZ(-23px);
+      animation: shadowBreath 3.8s ease-in-out infinite;
+    }
+    @keyframes shadowBreath { 50% { transform: rotateX(72deg) translateZ(-23px) scale(1.22); opacity: .65; } }
+    .portal {
+      position: relative;
+      display: grid;
+      place-items: center;
+      width: 126px;
+      height: 126px;
+      border-radius: 50%;
+      transform-style: preserve-3d;
+      transform: rotateX(12deg);
+      background: radial-gradient(circle, rgba(174,142,255,.25), rgba(38,25,87,.09) 60%, transparent 70%);
+      filter: drop-shadow(0 0 25px rgba(173,145,255,.42));
+      animation: portalFloat 5s ease-in-out infinite;
+    }
+    @keyframes portalFloat { 50% { transform: translateY(-9px) rotateX(16deg) rotateY(8deg); } }
+    .portal::before, .portal::after, .portal-ring {
+      content: "";
+      position: absolute;
+      inset: 1px;
+      border: 2px solid rgba(255,224,160,.8);
+      border-radius: 50%;
+      box-shadow: 0 0 12px rgba(255,211,136,.75), inset 0 0 14px rgba(255,211,136,.23);
+      transform: translateZ(11px) rotateX(22deg);
+      animation: ringSpin 12s linear infinite;
+    }
+    .portal::after {
+      inset: -10px;
+      border-color: rgba(156,126,255,.75);
+      border-style: dashed;
+      border-width: 1px;
+      transform: translateZ(-7px) rotateX(67deg);
+      animation: ringSpin 25s linear infinite reverse;
+    }
+    .portal-ring {
+      inset: 10px -8px;
+      border-color: rgba(112,225,255,.72);
+      border-width: 1px;
+      transform: translateZ(3px) rotateX(72deg) rotateZ(24deg);
+      animation-duration: 17s;
+    }
+    @keyframes ringSpin { to { rotate: 360deg; } }
+    .portal-core {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      place-items: center;
+      width: 74px;
+      height: 74px;
+      border-radius: 50%;
+      color: #fff3ca;
+      font-size: 43px;
+      background: radial-gradient(circle at 38% 30%, #fff0c4 0%, #b99aff 17%, #6840bb 45%, #160f40 76%);
+      box-shadow: 0 0 20px #b18bff, 0 0 50px rgba(137,101,255,.7), inset -9px -10px 19px rgba(0,0,0,.4), inset 5px 5px 11px rgba(255,255,255,.42);
+      transform: translateZ(18px);
+      animation: corePulse 3.2s ease-in-out infinite;
+    }
+    @keyframes corePulse { 50% { box-shadow: 0 0 30px #d2aaff, 0 0 66px rgba(137,101,255,.85), inset -9px -10px 19px rgba(0,0,0,.4), inset 5px 5px 11px rgba(255,255,255,.5); } }
+    .orbit {
+      position: absolute;
+      width: 168px;
+      height: 58px;
+      border: 1px solid rgba(130,223,255,.42);
+      border-radius: 50%;
+      transform: rotateX(72deg) rotateZ(-24deg) translateZ(9px);
+      box-shadow: 0 0 12px rgba(130,223,255,.22);
+      animation: orbitTurn 9s linear infinite;
+    }
+    .orbit::after {
+      content: "✦";
+      position: absolute;
+      top: 4px;
+      left: 18px;
+      color: #a4efff;
+      font-size: 16px;
+      text-shadow: 0 0 12px #8cecff;
+    }
+    @keyframes orbitTurn { to { transform: rotateX(72deg) rotateZ(336deg) translateZ(9px); } }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(29px, 5vw, 55px);
+      line-height: 1.45;
+      font-weight: 900;
+      letter-spacing: -.8px;
+      text-shadow: 0 5px 35px rgba(173,145,255,.33);
+      transform: translateZ(35px);
+    }
+    h1 span {
+      color: #ffcfad;
+      background: linear-gradient(90deg, #ffe6ae, #ff9ad8 52%, #9beaff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .subtitle {
+      max-width: 670px;
+      margin: 9px auto 21px;
+      color: var(--muted);
+      font-size: clamp(14px, 2vw, 16px);
+      line-height: 2;
+      transform: translateZ(20px);
+    }
+    .namebox {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      max-width: 520px;
+      margin: 0 auto 33px;
+      padding: 8px 13px;
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 17px;
+      background: linear-gradient(145deg, rgba(255,255,255,.09), rgba(255,255,255,.025));
+      box-shadow: 0 12px 35px rgba(0,0,0,.22), inset 0 1px rgba(255,255,255,.1);
+      backdrop-filter: blur(14px);
+      transform: translateZ(28px);
+    }
+    .friend-prompt { color: #d7d0f0; font-size: 13px; text-align: center; line-height: 1.8; }
+    .storage-scope { margin: 0; color: #c9b8a3; text-align: center; font-size: 11px; line-height: 1.8; }
+    .friend-options { display: flex; flex-wrap: wrap; justify-content: center; gap: 9px; width: 100%; }
+    .friend-option { position: relative; cursor: pointer; }
+    .friend-option input { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+    .friend-option span {
+      display: inline-flex; align-items: center; justify-content: center; min-width: 104px;
+      padding: 10px 18px; border: 1px solid rgba(255,255,255,.18); border-radius: 12px;
+      color: #e9e2fb; background: rgba(255,255,255,.055); font-size: 14px; font-weight: 750;
+      transition: .22s ease;
+    }
+    .friend-option:hover span { border-color: #b9a2ff; box-shadow: 0 0 18px rgba(168,139,255,.13); }
+    .friend-option input:checked + span { border-color: #c3aaff; color: #fff; background: rgba(153,119,255,.2); box-shadow: 0 0 0 2px rgba(168,139,255,.14), 0 0 22px rgba(168,139,255,.2); }
+    .friend-option input:focus-visible + span { outline: 2px solid var(--gold); outline-offset: 3px; }
+    .friend-option.already-voted { cursor: not-allowed; }
+    .friend-option.already-voted span { opacity: .34; border-style: dashed; text-decoration: line-through; }
+
+    .section-heading {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin: 0 0 17px;
+      color: #e9e1ff;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: .3px;
+    }
+    .section-heading::before, .section-heading::after {
+      content: ""; width: min(10vw, 80px); height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(201,176,255,.6));
+    }
+    .section-heading::after { transform: rotate(180deg); }
+    .cards-wrap { perspective: 1400px; transform-style: preserve-3d; }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0,1fr));
+      gap: 19px;
+      transform-style: preserve-3d;
+    }
+    .choice {
+      --glow: #ad91ff;
+      --rx: 0deg;
+      --ry: 0deg;
+      --lift: 0px;
+      position: relative;
+      min-height: 276px;
+      overflow: hidden;
+      padding: 25px 18px 22px;
+      border: 1px solid rgba(255,255,255,.17);
+      border-radius: 26px;
+      color: var(--ink);
+      text-align: center;
+      font: inherit;
+      cursor: pointer;
+      isolation: isolate;
+      transform-style: preserve-3d;
+      transform: translateY(var(--lift)) rotateX(var(--rx)) rotateY(var(--ry)) translateZ(0);
+      background:
+        radial-gradient(circle at 50% -5%, color-mix(in srgb, var(--glow) 24%, transparent), transparent 52%),
+        linear-gradient(150deg, rgba(255,255,255,.12), rgba(255,255,255,.027) 65%);
+      box-shadow: 0 24px 55px rgba(0,0,0,.36), inset 0 1px rgba(255,255,255,.16), inset 0 -1px rgba(255,255,255,.05);
+      backdrop-filter: blur(16px);
+      transition: transform .35s cubic-bezier(.2,.8,.2,1), border-color .3s ease, box-shadow .3s ease, opacity .3s ease, filter .3s ease;
+    }
+    .choice::before {
+      content: ""; position: absolute; inset: -1px; z-index: -1; pointer-events: none;
+      background: radial-gradient(circle at var(--shine-x,50%) var(--shine-y,0%), var(--glow), transparent 57%);
+      opacity: .16; transition: opacity .3s ease;
+    }
+    .choice::after {
+      content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+      background: linear-gradient(115deg, transparent 20%, rgba(255,255,255,.11) 47%, transparent 58%);
+      transform: translateX(130%); transition: transform .8s ease;
+    }
+    .choice:hover:not(:disabled) {
+      --lift: -10px;
+      border-color: color-mix(in srgb, var(--glow) 80%, white);
+      box-shadow: 0 31px 70px rgba(0,0,0,.48), 0 0 34px color-mix(in srgb, var(--glow) 25%, transparent), inset 0 1px rgba(255,255,255,.2);
+    }
+    .choice:hover:not(:disabled)::before { opacity: .34; }
+    .choice:hover:not(:disabled)::after { transform: translateX(-130%); }
+    .choice:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
+    .choice:disabled { cursor: not-allowed; }
+    .choice.selected {
+      border-color: var(--glow);
+      box-shadow: 0 0 0 2px rgba(255,255,255,.07), 0 0 45px color-mix(in srgb, var(--glow) 30%, transparent), 0 25px 60px rgba(0,0,0,.42);
+      animation: chosenReveal .7s cubic-bezier(.16,1,.3,1) both;
+    }
+    @keyframes chosenReveal { 0% { transform: scale(.94) rotateY(-8deg) translateZ(-60px); } 65% { transform: scale(1.045) rotateY(3deg) translateZ(35px); } 100% { transform: scale(1) rotateY(0) translateZ(15px); } }
+    .choice.not-selected { opacity: .3; filter: saturate(.5) blur(.3px); transform: scale(.96) translateZ(-22px); }
+    .icon-shell {
+      position: relative;
+      display: grid; place-items: center;
+      width: 91px; height: 91px; margin: 0 auto 17px;
+      border: 1px solid color-mix(in srgb, var(--glow) 62%, transparent);
+      border-radius: 28px;
+      background: linear-gradient(145deg, color-mix(in srgb, var(--glow) 25%, transparent), rgba(255,255,255,.035));
+      box-shadow: 0 14px 26px rgba(0,0,0,.22), 0 0 30px color-mix(in srgb, var(--glow) 19%, transparent), inset 3px 3px 9px rgba(255,255,255,.13), inset -7px -8px 15px rgba(0,0,0,.2);
+      transform: translateZ(45px) rotateX(8deg);
+      transition: transform .4s ease, box-shadow .4s ease;
+    }
+    .choice:hover:not(:disabled) .icon-shell { transform: translateZ(66px) rotateX(-8deg) rotateY(9deg) scale(1.06); }
+    .icon { display: block; font-size: 47px; filter: drop-shadow(0 5px 7px rgba(0,0,0,.35)); animation: iconFloat 4s ease-in-out infinite; }
+    .choice:nth-child(2) .icon { animation-delay: -1.2s; }
+    .choice:nth-child(3) .icon { animation-delay: -2.4s; }
+    @keyframes iconFloat { 50% { transform: translateY(-5px) rotate(-5deg); } }
+    .choice h2 { margin: 0 0 8px; font-size: 21px; font-weight: 850; transform: translateZ(35px); }
+    .choice p { margin: 0; color: #c8c1df; font-size: 13px; line-height: 1.9; transform: translateZ(24px); }
+    .choose {
+      display: inline-flex; align-items: center; gap: 7px;
+      margin-top: 18px; padding: 8px 17px;
+      border: 1px solid color-mix(in srgb, var(--glow) 35%, rgba(255,255,255,.2));
+      border-radius: 30px; color: #f5edff;
+      background: linear-gradient(115deg, color-mix(in srgb, var(--glow) 15%, transparent), rgba(255,255,255,.06));
+      box-shadow: 0 6px 16px rgba(0,0,0,.16), inset 0 1px rgba(255,255,255,.12);
+      font-size: 12px; transform: translateZ(39px);
+    }
+    .choose::before { content: "✦"; color: var(--glow); }
+
+    .status {
+      display: none; position: relative; overflow: hidden;
+      max-width: 730px; margin: 28px auto 0; padding: 25px 18px;
+      border: 1px solid rgba(255,223,154,.4); border-radius: 24px;
+      text-align: center;
+      background: linear-gradient(120deg, rgba(255,223,154,.1), rgba(255,138,216,.09), rgba(131,232,255,.1));
+      box-shadow: 0 16px 55px rgba(0,0,0,.28), 0 0 42px rgba(255,223,154,.1), inset 0 1px rgba(255,255,255,.17);
+      backdrop-filter: blur(18px);
+      transform-style: preserve-3d;
+    }
+    .status.show { display: block; animation: statusArrival .85s cubic-bezier(.16,1,.3,1) both; }
+    @keyframes statusArrival { 0% { opacity: 0; transform: translateY(28px) rotateX(-18deg) scale(.91); } 70% { opacity: 1; transform: translateY(-5px) rotateX(3deg) scale(1.02); } 100% { transform: translateY(0) rotateX(0) scale(1); } }
+    .status::before { content: "✦    ✧       ✦       ✧    ✦"; display: block; color: rgba(255,226,161,.72); letter-spacing: 12px; font-size: 13px; animation: sparkleLine 4s linear infinite; }
+    @keyframes sparkleLine { 50% { opacity: .3; transform: translateX(7px); } }
+    .status .check { margin-top: 7px; font-size: 34px; filter: drop-shadow(0 0 16px rgba(255,226,161,.62)); }
+    .status h3 { margin: 6px 0 5px; color: var(--gold); font-size: 23px; text-shadow: 0 0 19px rgba(255,226,161,.3); }
+    .status p { margin: 0; color: #f4edff; line-height: 2; font-size: 16px; }
+    .locked-note { min-height: 20px; margin: 15px auto 0; color: #aaa3c7; text-align: center; font-size: 12px; line-height: 1.9; }
+    .records { max-width: 760px; margin: 34px auto 0; padding-top: 19px; border-top: 1px solid rgba(255,255,255,.12); }
+    .records summary { color: #d4cceb; text-align: center; font-size: 13px; cursor: pointer; list-style: none; }
+    .records summary::-webkit-details-marker { display: none; }
+    .records summary::after { content: "＋"; margin-right: 8px; color: var(--gold); }
+    .records[open] summary::after { content: "−"; }
+    .local-warning { margin: 9px auto 13px; color: #928aa9; text-align: center; font-size: 11px; line-height: 1.8; }
+    .totals { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; margin-bottom: 12px; }
+    .total { padding: 10px 8px; border: 1px solid rgba(255,255,255,.12); border-radius: 12px; color: #e9e2fb; background: rgba(255,255,255,.045); text-align: center; font-size: 12px; }
+    .total strong { display: block; margin-top: 3px; color: var(--gold); font-size: 20px; }
+    .record-list { display: grid; gap: 8px; }
+    .record { display: flex; justify-content: space-between; gap: 12px; padding: 10px 13px; border: 1px solid rgba(255,255,255,.12); border-radius: 12px; color: #e6e0f7; background: rgba(255,255,255,.045); font-size: 13px; }
+    .record small { color: #aaa3c6; }
+    .storage-error { display: none; max-width: 700px; margin: 15px auto 0; padding: 12px; border: 1px solid rgba(255,130,130,.4); border-radius: 12px; color: #ffd7d7; background: rgba(150,30,50,.16); text-align: center; font-size: 13px; line-height: 1.8; }
+    .storage-error.show { display: block; }
+    .magic-tip { display: flex; justify-content: center; align-items: center; gap: 8px; margin: 25px auto 0; color: #a9a0c9; font-size: 11px; }
+    .magic-tip span { color: var(--gold); text-shadow: 0 0 12px var(--gold); }
+    footer { margin-top: 30px; color: #81799f; text-align: center; font-size: 11px; }
+    .burst {
+      position: fixed; z-index: 10; top: 0; left: 0; width: 8px; height: 8px;
+      pointer-events: none; border-radius: 50%; background: #ffe6a9;
+      box-shadow: 0 0 15px 4px rgba(255,226,161,.7);
+      animation: burstFly var(--duration,850ms) ease-out forwards;
+    }
+    @keyframes burstFly { to { transform: translate(var(--dx),var(--dy)) scale(.05); opacity: 0; } }
+
+    @media (max-width: 760px) {
+      .wrap { padding-top: 24px; }
+      .portal-stage { transform: translateZ(25px) scale(.88); height: 155px; margin-bottom: 0; }
+      .cards { grid-template-columns: 1fr; gap: 13px; max-width: 490px; margin: auto; }
+      .choice { min-height: 0; padding: 18px 15px; border-radius: 21px; }
+      .icon-shell { width: 70px; height: 70px; margin-bottom: 11px; border-radius: 21px; transform: translateZ(25px); }
+      .icon { font-size: 38px; }
+      .choice h2 { font-size: 19px; }
+      .choose { margin-top: 11px; }
+      .namebox { flex-direction: column; align-items: center; margin-bottom: 24px; }
+      .subtitle { margin-bottom: 19px; }
+      .status { padding: 20px 13px; }
+    }
+    @media (max-width: 390px) {
+      .totals { gap: 5px; }
+      .total { padding: 9px 4px; font-size: 11px; }
+      .record { font-size: 12px; }
+      h1 { font-size: 28px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+
+
+    /* رابط کاربری ساده‌تر و مناسب لمس */
+    .wrap { width: min(1000px, 92%); padding-top: 24px; }
+    .topline { margin-bottom: 0; font-size: 12px; }
+    .portal-stage { width: 150px; height: 128px; margin-bottom: 0; transform: translateZ(30px) scale(.84); }
+    .subtitle { margin: 4px auto 16px; max-width: 560px; }
+    .namebox { max-width: 440px; margin-bottom: 24px; padding: 7px 10px; }
+    .namebox label { font-size: 13px; }
+    .section-heading { margin-bottom: 13px; font-size: 16px; }
+    .cards { gap: 14px; }
+    .choice { min-height: 238px; padding: 20px 15px 17px; border-radius: 22px; }
+    .icon-shell { width: 76px; height: 76px; margin-bottom: 12px; border-radius: 22px; }
+    .icon { font-size: 40px; }
+    .choice h2 { margin-bottom: 4px; font-size: 19px; }
+    .choice p { font-size: 12px; }
+    .choose { justify-content: center; margin-top: 13px; padding: 9px 14px; font-size: 13px; font-weight: 700; }
+    .locked-note { margin-top: 11px; font-size: 12px; }
+    .magic-tip { margin-top: 18px; }
+    footer { margin-top: 20px; }
+
+    @media (max-width: 760px) {
+      .wrap { width: min(100% - 28px, 540px); padding: 16px 0 24px; }
+      .portal-stage { width: 112px; height: 94px; transform: scale(.72); transform-origin: center bottom; margin-bottom: -2px; }
+      h1 { font-size: clamp(30px, 8vw, 40px); line-height: 1.28; }
+      .subtitle { margin: 7px auto 14px; font-size: 13px; line-height: 1.8; }
+      .namebox { flex-direction: column; align-items: center; gap: 9px; margin: 0 auto 18px; padding: 10px; border-radius: 13px; }
+      .friend-prompt { font-size: 12px; }
+      .storage-scope { font-size: 10px; }
+      .friend-option span { min-width: 90px; padding: 9px 13px; font-size: 13px; }
+      .section-heading { margin-bottom: 10px; font-size: 15px; }
+      .cards { grid-template-columns: 1fr; gap: 10px; max-width: 100%; }
+      .choice {
+        display: grid;
+        grid-template-columns: 62px minmax(0, 1fr);
+        grid-template-areas: "icon title" "icon desc" "icon action";
+        align-items: center;
+        column-gap: 13px;
+        min-height: 102px;
+        padding: 12px 13px;
+        border-radius: 17px;
+        text-align: right;
+        transform: none;
+      }
+      .icon-shell { grid-area: icon; width: 58px; height: 58px; margin: 0; border-radius: 17px; transform: none; }
+      .icon { font-size: 31px; }
+      .choice h2 { grid-area: title; align-self: end; margin: 0 0 2px; font-size: 17px; transform: none; }
+      .choice p { grid-area: desc; align-self: start; margin: 0; color: #d0c9e6; font-size: 12px; line-height: 1.6; transform: none; }
+      .choose { grid-area: action; justify-self: start; margin: 7px 0 0; padding: 5px 11px; font-size: 11px; transform: none; }
+      .choice:hover:not(:disabled) { --lift: 0px; }
+      .choice:hover:not(:disabled) .icon-shell { transform: none; }
+      .choice.selected { transform: none; }
+      .choice.not-selected { transform: none; }
+      .status { margin-top: 18px; padding: 17px 12px; border-radius: 17px; }
+      .status h3 { font-size: 19px; }
+      .status p { font-size: 14px; }
+      .status::before { letter-spacing: 6px; }
+      .locked-note { margin: 10px auto 0; font-size: 11px; }
+      .records { margin-top: 22px; padding-top: 14px; }
+      .records summary { font-size: 12px; }
+      .totals { gap: 6px; }
+      .total { padding: 9px 5px; font-size: 11px; }
+      .total strong { font-size: 18px; }
+      .magic-tip { margin-top: 15px; font-size: 10px; }
+      footer { margin-top: 16px; }
+    }
+    @media (max-width: 360px) {
+      .wrap { width: calc(100% - 20px); }
+      .namebox { gap: 8px; }
+      .friend-options { gap: 6px; }
+      .friend-option span { min-width: 82px; padding: 8px 10px; font-size: 12px; }
+      .choice { grid-template-columns: 54px minmax(0, 1fr); column-gap: 10px; padding: 11px; }
+      .icon-shell { width: 52px; height: 52px; }
+      .icon { font-size: 28px; }
+    }
+
+
+    /* عنکبوت غول‌پیکرِ ناظر؛ روی تمام صفحه و بدون مسدودکردن کلیک‌ها */
+    .stalker-spider {
+      position: fixed;
+      inset: 0;
+      z-index: 3;
+      width: 100vw;
+      height: 100vh;
+      height: 100dvh;
+      overflow: hidden;
+      pointer-events: none;
+      user-select: none;
+      opacity: .46;
+      filter: drop-shadow(0 0 24px rgba(170, 32, 48, .34));
+      animation: stalkerBreath 5.5s ease-in-out infinite alternate;
+    }
+    .stalker-spider svg { display: block; width: 100%; height: 100%; }
+    .stalker-pupil { transition: transform .16s ease-out; }
+    .stalker-eye-glow { animation: stalkerEyeGlow 2.4s ease-in-out infinite alternate; }
+    @keyframes stalkerBreath { from { opacity: .29; } to { opacity: .38; } }
+    @keyframes stalkerEyeGlow { from { opacity: .68; } to { opacity: 1; } }
+    @media (max-width: 760px) {
+      .stalker-spider { opacity: .34; }
+      @keyframes stalkerBreath { from { opacity: .28; } to { opacity: .36; } }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .stalker-spider, .stalker-eye-glow { animation: none !important; }
+      .stalker-pupil { transition: none !important; }
+    }
+
+
+  </style>
+</head>
+<body>
+  <canvas id="universe" aria-hidden="true"></canvas>
+  <div class="nebula one" aria-hidden="true"></div>
+  <div class="nebula two" aria-hidden="true"></div>
+  <div class="stalker-spider" id="stalkerSpider" aria-hidden="true">
+    <svg viewBox="0 0 1200 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" focusable="false">
+      <defs>
+        <radialGradient id="stalker-head" cx="35%" cy="18%" r="82%">
+          <stop offset="0" stop-color="#b08076"/><stop offset=".22" stop-color="#68434a"/><stop offset=".62" stop-color="#241720"/><stop offset="1" stop-color="#050407"/>
+        </radialGradient>
+        <radialGradient id="stalker-iris" cx="32%" cy="26%" r="70%">
+          <stop offset="0" stop-color="#fff5e8"/><stop offset=".15" stop-color="#ffb6a4"/><stop offset=".42" stop-color="#c22d43"/><stop offset=".78" stop-color="#4b0718"/><stop offset="1" stop-color="#080307"/>
+        </radialGradient>
+        <filter id="stalker-glow" x="-100%" y="-100%" width="300%" height="300%">
+          <feGaussianBlur stdDeviation="13" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+        <filter id="stalker-shadow" x="-50%" y="-50%" width="200%" height="200%">
+          <feGaussianBlur stdDeviation="18"/>
+        </filter>
+      </defs>
+
+      <!-- فقط صورت عنکبوت؛ بدن، پاها و تارها عمداً حذف شده‌اند. -->
+      <g class="stalker-face" transform="translate(-1200 -637.5) scale(3)">
+        <path d="M470 330 Q475 235 600 225 Q725 235 730 330 L700 435 Q600 500 500 435Z"
+          fill="#020106" opacity=".8" filter="url(#stalker-shadow)" transform="translate(0 10) scale(1.05) translate(-30 -15)"/>
+        <path d="M470 330 Q475 235 600 225 Q725 235 730 330 L700 435 Q600 500 500 435Z"
+          fill="url(#stalker-head)" stroke="#08050a" stroke-width="13"/>
+        <path d="M495 300 Q535 250 600 260 Q665 250 705 300" fill="none" stroke="#c29582" stroke-width="8" opacity=".32"/>
+        <path d="M490 355 Q520 315 565 340 M635 340 Q680 315 710 355" fill="none" stroke="#050309" stroke-width="20" stroke-linecap="round"/>
+
+        <!-- چشم‌های اصلی -->
+        <g class="stalker-eye-glow" filter="url(#stalker-glow)">
+          <ellipse cx="548" cy="365" rx="49" ry="57" fill="#4c0719" opacity=".8"/>
+          <ellipse cx="652" cy="365" rx="49" ry="57" fill="#4c0719" opacity=".8"/>
+        </g>
+        <g>
+          <ellipse cx="548" cy="365" rx="39" ry="46" fill="#080309" stroke="#b53a4c" stroke-width="6"/>
+          <ellipse cx="652" cy="365" rx="39" ry="46" fill="#080309" stroke="#b53a4c" stroke-width="6"/>
+          <ellipse cx="548" cy="365" rx="29" ry="35" fill="url(#stalker-iris)"/>
+          <ellipse cx="652" cy="365" rx="29" ry="35" fill="url(#stalker-iris)"/>
+          <g class="stalker-pupil" fill="#030205">
+            <ellipse cx="548" cy="367" rx="10" ry="25"/><ellipse cx="652" cy="367" rx="10" ry="25"/>
+          </g>
+          <g fill="#fff4e9" opacity=".95">
+            <circle cx="537" cy="349" r="8"/><circle cx="641" cy="349" r="8"/>
+            <circle cx="557" cy="383" r="3.5"/><circle cx="661" cy="383" r="3.5"/>
+          </g>
+        </g>
+
+        <!-- چشم‌های کوچک‌تر و فک‌ها برای واضح‌تر شدن چهره -->
+        <g fill="#100910" stroke="#74434a" stroke-width="4">
+          <circle cx="505" cy="320" r="16"/><circle cx="575" cy="294" r="13"/>
+          <circle cx="625" cy="294" r="13"/><circle cx="695" cy="320" r="16"/>
+          <circle cx="570" cy="420" r="10"/><circle cx="630" cy="420" r="10"/>
+        </g>
+        <g fill="#08050a" stroke="#b07a72" stroke-width="6" stroke-linejoin="round">
+          <path d="M565 430 Q535 460 550 485 Q578 474 585 445Z"/>
+          <path d="M635 430 Q665 460 650 485 Q622 474 615 445Z"/>
+        </g>
+        <g fill="none" stroke="#b58a82" stroke-width="5" opacity=".58" stroke-linecap="round">
+          <path d="M557 448 Q520 445 510 470 M643 448 Q680 445 690 470"/>
+        </g>
+        <g stroke="#d0a19a" stroke-width="3" opacity=".35">
+          <path d="M485 390 l-22 12 M493 410 l-19 18 M715 390 l22 12 M707 410 l19 18 M540 285 l-15 -18 M660 285 l15 -18"/>
+        </g>
+      </g>
+    </svg>
+  </div>
+  <main class="wrap" id="scene">
+    <header class="hero">
+      <div class="topline"><span class="spark">✦</span> آستانه‌ی انتخاب <span class="spark">✦</span></div>
+      <div class="portal-stage" aria-hidden="true">
+        <div class="portal-shadow"></div>
+        <div class="orbit"></div>
+        <div class="portal">
+          <span class="portal-ring"></span>
+          <span class="portal-core">✧</span>
+        </div>
+      </div>
+      <h1>کجا <span>بریم؟</span></h1>
+      <p class="subtitle">نامت را برگزین و یکی از سه مقصد را انتخاب کن؛ در همین مرورگر هر نام فقط یک بار ثبت می‌شود.</p>
+    </header>
+
+    <div class="namebox" role="group" aria-labelledby="friendPrompt">
+      <div class="friend-prompt" id="friendPrompt">پیش از انتخاب مقصد، نامت را از میان این سه نشان برگزین:</div>
+      <div class="friend-options">
+        <label class="friend-option"><input type="radio" name="friendName" value="پرهام"><span>پرهام</span></label>
+        <label class="friend-option"><input type="radio" name="friendName" value="سید خدا"><span>سید خدا</span></label>
+        <label class="friend-option"><input type="radio" name="friendName" value="کلو"><span>کلو</span></label>
+      </div>
+      <p class="storage-scope" role="note">توجه: رأی‌ها فعلاً فقط روی همین دستگاه ذخیره می‌شوند و بین گوشی‌های دوستان مشترک نیستند.</p>
+    </div>
+
+    <div class="section-heading">کدام مسیر را برمی‌گزینی؟</div>
+    <section class="cards-wrap">
+      <div class="cards" aria-label="دروازه‌های انتخاب دورهمی">
+        <button class="choice" data-choice="کافه آقا مهدی" style="--glow:#ffbd83" type="button">
+          <div class="icon-shell"><span class="icon" aria-hidden="true">☕</span></div>
+          <h2>کافه آقا مهدی</h2>
+          <p>پناهگاهی گرم برای دورهمی با رفقا</p>
+          <span class="choose">این گزینه را برگزین</span>
+        </button>
+        <button class="choice" data-choice="بیلیارد" style="--glow:#83e8ff" type="button">
+          <div class="icon-shell"><span class="icon" aria-hidden="true">🎱</span></div>
+          <h2>بیلیارد</h2>
+          <p>بازی‌ای جذاب و رقابتی در سایه‌ها</p>
+          <span class="choose">این گزینه را برگزین</span>
+        </button>
+        <button class="choice" data-choice="گیم‌نت" style="--glow:#c09aff" type="button">
+          <div class="icon-shell"><span class="icon" aria-hidden="true">🎮</span></div>
+          <h2>گیم‌نت</h2>
+          <p>بازی، هیجان و خوش‌گذرانی در دل تاریکی</p>
+          <span class="choose">این گزینه را برگزین</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="status" id="status" aria-live="polite" aria-atomic="true">
+      <div class="check">✨ 🔒 ✨</div>
+      <h3>انتخابت در دفتر اسرار ثبت شد!</h3>
+      <p id="statusText">ردپای انتخاب تو در اینجا ثبت می‌شود...</p>
+    </section>
+    <div class="storage-error" id="storageError" role="alert"></div>
+    <p class="locked-note" id="lockedNote">در همین مرورگر هر نام فقط یک بار می‌تواند رأی بدهد؛ نامت را برگزین و سپس مقصد را انتخاب کن.</p>
+
+    <details class="records" id="recordsBox">
+      <summary>مشاهده‌ی ردپاها و انتخاب‌های همین دستگاه</summary>
+      <p class="local-warning">این ردپاها فقط روی همین دستگاه باقی می‌مانند و با گوشی‌های دیگر مشترک نیستند. برای رأی‌گیری واقعیِ مشترک، سایت به پایگاه دادهٔ آنلاین نیاز دارد.</p>
+      <div class="totals" id="totals" aria-live="polite"></div>
+      <div class="record-list" id="recordList"></div>
+    </details>
+    <div class="magic-tip"><span>✧</span> انتخاب کن و سرنوشت دورهمی رو ببین <span>✧</span></div>
+    <footer>برای رفقا ساخته شد ✦ یک انتخاب، خاطره‌ای فراموش‌نشدنی...</footer>
+  </main>
+
+  <script>
+    (() => {
+      'use strict';
+
+      const STORAGE_KEY = 'magicFriendsChoices_v2';
+      // قفل جداگانه و ماندگار برای هر نام؛ با باز و بسته شدن صفحه پاک نمی‌شود.
+      const FRIEND_LOCKS_KEY = 'magicFriendsVotedLocks_v1';
+      const LEGACY_RECORDS_KEY = 'magicFriendsChoices_v1';
+      const LEGACY_VOTE_KEY = 'magicFriendsVote_v1';
+      const OPTIONS = ['کافه آقا مهدی', 'بیلیارد', 'گیم‌نت'];
+      const FRIENDS = ['پرهام', 'سید خدا', 'کلو'];
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // مردمک‌های عنکبوت غول‌پیکر حرکت اشاره‌گر را دنبال می‌کنند.
+      const stalker = document.getElementById('stalkerSpider');
+      if (stalker && !reducedMotion) {
+        const pupils = stalker.querySelectorAll('.stalker-pupil');
+        const followVisitor = (event) => {
+          const x = ((event.clientX / Math.max(window.innerWidth, 1)) - 0.5) * 15;
+          const y = ((event.clientY / Math.max(window.innerHeight, 1)) - 0.5) * 10;
+          pupils.forEach((pupil) => {
+            pupil.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)})`);
+          });
+        };
+        window.addEventListener('pointermove', followVisitor, { passive: true });
+      }
+
+      const buttons = Array.from(document.querySelectorAll('.choice'));
+      const nameInputs = Array.from(document.querySelectorAll('input[name="friendName"]'));
+      const status = document.getElementById('status');
+      const statusText = document.getElementById('statusText');
+      const lockedNote = document.getElementById('lockedNote');
+      const recordList = document.getElementById('recordList');
+      const totals = document.getElementById('totals');
+      const storageError = document.getElementById('storageError');
+
+      let state = { records: [] };
+      let isSaving = false;
+
+      function isValidVote(item) {
+        return Boolean(item && FRIENDS.includes(item.name) && OPTIONS.includes(item.choice));
+      }
+
+      function normalizeRecords(items) {
+        if (!Array.isArray(items)) return [];
+        return items.filter(isValidVote).map((item) => ({
+          name: item.name,
+          choice: item.choice,
+          time: typeof item.time === 'string' ? item.time : ''
+        }));
+      }
+
+      function mergeFriendLocks(records, locks) {
+        const merged = normalizeRecords(records);
+        FRIENDS.forEach((name) => {
+          const vote = locks && locks[name];
+          if (isValidVote(vote) && !merged.some((item) => item.name === name)) {
+            merged.push({ name, choice: vote.choice, time: typeof vote.time === 'string' ? vote.time : '' });
+          }
+        });
+        return merged;
+      }
+
+      function readFriendLocks() {
+        const raw = localStorage.getItem(FRIEND_LOCKS_KEY);
+        if (!raw) return {};
+        const parsed = JSON.parse(raw);
+        if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+          throw new Error('فهرست قفل نام‌ها قابل خواندن نیست.');
+        }
+        return parsed;
+      }
+
+      function readState() {
+        try {
+          const locks = readFriendLocks();
+          const saved = localStorage.getItem(STORAGE_KEY);
+          if (saved) {
+            const parsed = JSON.parse(saved);
+            if (parsed && typeof parsed === 'object') {
+              let records = normalizeRecords(parsed.records);
+              // انتقال رأی قدیمی و ترکیب آن با قفل‌های ماندگار هر نام.
+              if (isValidVote(parsed.vote) && !records.some((item) => item.name === parsed.vote.name)) {
+                records.push({ name: parsed.vote.name, choice: parsed.vote.choice, time: parsed.vote.time || '' });
+              }
+              records = mergeFriendLocks(records, locks);
+              return { records };
+            }
+          }
+
+          let oldRecords = [];
+          let oldVote = null;
+          try { oldRecords = normalizeRecords(JSON.parse(localStorage.getItem(LEGACY_RECORDS_KEY) || '[]')); } catch {}
+          try {
+            const parsedVote = JSON.parse(localStorage.getItem(LEGACY_VOTE_KEY) || 'null');
+            if (isValidVote(parsedVote)) oldVote = parsedVote;
+          } catch {}
+          const migrated = { records: oldRecords };
+          if (oldVote && !migrated.records.some((item) => item.name === oldVote.name)) {
+            migrated.records.push({ name: oldVote.name, choice: oldVote.choice, time: oldVote.time || '' });
+          }
+          migrated.records = mergeFriendLocks(migrated.records, locks);
+          if (migrated.records.length) localStorage.setItem(STORAGE_KEY, JSON.stringify(migrated));
+          return migrated;
+        } catch (error) {
+          throw new Error('دروازه‌ی ذخیره‌سازی در دسترس نیست. سایت را در مرورگری معمولی باز کن و دسترسی ذخیره‌سازی را فعال کن.');
+        }
+      }
+
+      function saveState(nextState) {
+        const locks = readFriendLocks();
+        nextState.records.forEach((vote) => {
+          // قفل موجود هرگز با انتخاب تازه جایگزین نمی‌شود.
+          if (!locks[vote.name]) locks[vote.name] = vote;
+        });
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(nextState));
+        localStorage.setItem(FRIEND_LOCKS_KEY, JSON.stringify(locks));
+        state = nextState;
+      }
+
+      function showStorageError(message) {
+        storageError.textContent = message;
+        storageError.classList.add('show');
+      }
+      function hideStorageError() {
+        storageError.textContent = '';
+        storageError.classList.remove('show');
+      }
+
+      function hasVoted(name) {
+        return state.records.some((record) => record.name === name);
+      }
+
+      function refreshFriendOptions() {
+        nameInputs.forEach((input) => {
+          const voted = hasVoted(input.value);
+          input.disabled = voted;
+          input.checked = false;
+          const label = input.closest('.friend-option');
+          label.classList.toggle('already-voted', voted);
+          label.querySelector('span').textContent = voted ? `${input.value} · ثبت شد` : input.value;
+        });
+
+        const remaining = FRIENDS.filter((name) => !hasVoted(name));
+        if (!remaining.length) {
+          lockedNote.textContent = 'هر سه نام روی همین دستگاه انتخاب خود را ثبت کرده‌اند؛ دفتر اسرار کامل شد.';
+          nameInputs.forEach((input) => { input.disabled = true; });
+          buttons.forEach((button) => { button.disabled = true; });
+        } else {
+          lockedNote.textContent = 'در همین مرورگر هر نام فقط یک بار می‌تواند رأی بدهد؛ نامت را برگزین و سپس مقصد را انتخاب کن.';
+          buttons.forEach((button) => { button.disabled = false; });
+        }
+      }
+
+      function formatDate(value) {
+        if (!value) return 'زمان در سایه‌ها گم شده';
+        const date = new Date(value);
+        if (Number.isNaN(date.getTime())) return 'زمان در سایه‌ها گم شده';
+        return new Intl.DateTimeFormat('fa-IR', { dateStyle: 'short', timeStyle: 'short' }).format(date);
+      }
+
+      function renderRecords() {
+        recordList.replaceChildren();
+        totals.replaceChildren();
+        OPTIONS.forEach((option) => {
+          const count = state.records.filter((record) => record.choice === option).length;
+          const item = document.createElement('div');
+          item.className = 'total';
+          const label = document.createElement('span');
+          label.textContent = option;
+          const number = document.createElement('strong');
+          number.textContent = String(count);
+          item.append(label, number);
+          totals.append(item);
+        });
+        if (!state.records.length) {
+          const empty = document.createElement('div');
+          empty.className = 'record';
+          empty.textContent = 'هنوز هیچ ردپایی از انتخاب روی این دستگاه ثبت نشده است.';
+          recordList.append(empty);
+          return;
+        }
+        state.records.slice().reverse().forEach((record) => {
+          const row = document.createElement('div');
+          row.className = 'record';
+          const person = document.createElement('span');
+          person.textContent = record.name;
+          const detail = document.createElement('strong');
+          detail.textContent = record.choice;
+          const time = document.createElement('small');
+          time.textContent = formatDate(record.time);
+          const right = document.createElement('span');
+          right.append(detail, document.createTextNode('  '), time);
+          row.append(person, right);
+          recordList.append(row);
+        });
+      }
+
+      function createBurst(x, y) {
+        if (reducedMotion) return;
+        const colors = ['#ffe2a1', '#ff8edc', '#8cecff', '#b49aff', '#ffffff'];
+        for (let i = 0; i < 42; i++) {
+          const particle = document.createElement('i');
+          const angle = (Math.PI * 2 * i) / 42 + Math.random() * .16;
+          const distance = 55 + Math.random() * 145;
+          particle.className = 'burst';
+          particle.style.left = `${x}px`;
+          particle.style.top = `${y}px`;
+          particle.style.background = colors[i % colors.length];
+          particle.style.setProperty('--dx', `${Math.cos(angle) * distance}px`);
+          particle.style.setProperty('--dy', `${Math.sin(angle) * distance}px`);
+          particle.style.setProperty('--duration', `${650 + Math.random() * 550}ms`);
+          document.body.append(particle);
+          particle.addEventListener('animationend', () => particle.remove(), { once: true });
+        }
+      }
+
+      function choose(button, event) {
+        if (isSaving) return;
+        const selectedName = nameInputs.find((input) => input.checked);
+        if (!selectedName) {
+          status.classList.remove('show');
+          lockedNote.textContent = 'پیش از گشودن دروازه‌ی مقصد، یکی از سه نام را برگزین.';
+          return;
+        }
+        if (hasVoted(selectedName.value)) {
+          lockedNote.textContent = 'این نام پیش‌تر در همین مرورگر انتخاب خود را ثبت کرده است؛ نام دیگری را برگزین.';
+          refreshFriendOptions();
+          return;
+        }
+
+        isSaving = true;
+        hideStorageError();
+        const vote = {
+          choice: button.dataset.choice,
+          name: selectedName.value,
+          time: new Date().toISOString()
+        };
+        try {
+          // تازه‌ترین اطلاعات را بخوان تا یک نام از دو زبانه دوبار ثبت نشود.
+          const latestState = readState();
+          if (latestState.records.some((record) => record.name === vote.name)) {
+            state = latestState;
+            renderRecords();
+            refreshFriendOptions();
+            lockedNote.textContent = 'این نام قبلاً در همین مرورگر رأی خود را ثبت کرده است؛ نام دیگری را انتخاب کن.';
+            return;
+          }
+
+          const nextState = { records: [...latestState.records, vote] };
+          saveState(nextState);
+          statusText.textContent = `${vote.name}، انتخابت برای «${vote.choice}» در دفتر اسرار ثبت شد.`;
+          status.classList.add('show');
+          selectedName.checked = false;
+          renderRecords();
+          refreshFriendOptions();
+
+          const rect = button.getBoundingClientRect();
+          const hasPointerPosition = Boolean(event && event.detail > 0 && Number.isFinite(event.clientX) && Number.isFinite(event.clientY));
+          createBurst(
+            hasPointerPosition ? event.clientX : rect.left + rect.width / 2,
+            hasPointerPosition ? event.clientY : rect.top + rect.height / 2
+          );
+          status.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'center' });
+        } catch (error) {
+          showStorageError('انتخاب ثبت نشد؛ دروازه‌ی ذخیره‌سازی بسته مانده است. تنظیمات حریم خصوصی یا حالت ناشناس مرورگر را بررسی کن و دوباره امتحان کن.');
+        } finally {
+          isSaving = false;
+        }
+      }
+
+      nameInputs.forEach((input) => {
+        input.addEventListener('change', () => {
+          status.classList.remove('show');
+          hideStorageError();
+          lockedNote.textContent = `${input.value}، حالا یکی از مقصدها را برگزین.`;
+        });
+      });
+
+      buttons.forEach((button) => {
+        button.addEventListener('click', (event) => choose(button, event));
+        if (!reducedMotion && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+          button.addEventListener('pointermove', (event) => {
+            if (button.disabled) return;
+            const rect = button.getBoundingClientRect();
+            const x = (event.clientX - rect.left) / rect.width;
+            const y = (event.clientY - rect.top) / rect.height;
+            button.style.setProperty('--rx', `${(0.5 - y) * 11}deg`);
+            button.style.setProperty('--ry', `${(x - 0.5) * 13}deg`);
+            button.style.setProperty('--shine-x', `${x * 100}%`);
+            button.style.setProperty('--shine-y', `${y * 100}%`);
+          });
+          button.addEventListener('pointerleave', () => {
+            button.style.setProperty('--rx', '0deg');
+            button.style.setProperty('--ry', '0deg');
+          });
+        }
+      });
+
+      // ذرات ستاره‌ای پس‌زمینه؛ بدون وابستگی به کتابخانه یا اینترنت
+      const canvas = document.getElementById('universe');
+      const ctx = canvas.getContext ? canvas.getContext('2d') : null;
+      let stars = [];
+      let frame = 0;
+      let width = 0;
+      let height = 0;
+      function resizeCanvas() {
+        if (!ctx) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        canvas.style.width = `${width}px`;
+        canvas.style.height = `${height}px`;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        const count = Math.min(115, Math.max(45, Math.floor(width * height / 12500)));
+        stars = Array.from({ length: count }, () => ({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          r: .35 + Math.random() * 1.5,
+          a: .2 + Math.random() * .7,
+          speed: .08 + Math.random() * .24,
+          phase: Math.random() * Math.PI * 2
+        }));
+      }
+      function drawStars() {
+        if (!ctx) return;
+        ctx.clearRect(0, 0, width, height);
+        stars.forEach((star) => {
+          const twinkle = reducedMotion ? star.a : star.a * (.65 + .35 * Math.sin(frame * .018 + star.phase));
+          ctx.beginPath();
+          ctx.arc(star.x, star.y, star.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(222,218,255,${twinkle})`;
+          ctx.fill();
+          if (!reducedMotion) {
+            star.y += star.speed;
+            if (star.y > height + 3) { star.y = -3; star.x = Math.random() * width; }
+          }
+        });
+        frame++;
+        if (!reducedMotion) requestAnimationFrame(drawStars);
+      }
+      resizeCanvas();
+      drawStars();
+      window.addEventListener('resize', () => {
+        resizeCanvas();
+        // در حالت کاهش حرکت، انیمیشن فریم بعدی ندارد؛ پس بعد از تغییر اندازه دوباره رسم کن.
+        if (reducedMotion) drawStars();
+      }, { passive: true });
+
+      // همگام‌سازی فهرست انتخاب‌ها بین زبانه‌های همین مرورگر.
+      function syncStateFromStorage() {
+        try {
+          state = readState();
+          renderRecords();
+          refreshFriendOptions();
+        } catch {
+          // هنگام خرابی یا مسدود بودن ذخیره‌سازی، امکان رأی جدید را باز نگذار.
+          nameInputs.forEach((input) => { input.disabled = true; });
+          buttons.forEach((button) => { button.disabled = true; });
+          showStorageError('قفل‌های ذخیره‌شده قابل بررسی نیستند؛ برای جلوگیری از رأی تکراری، انتخاب‌ها موقتاً بسته شدند.');
+        }
+      }
+
+      window.addEventListener('storage', (event) => {
+        if (event.key !== STORAGE_KEY && event.key !== FRIEND_LOCKS_KEY) return;
+        syncStateFromStorage();
+      });
+      // بازگشت به سایت یا برگشتن به زبانه، قفل‌ها را دوباره از حافظه می‌خواند.
+      window.addEventListener('pageshow', syncStateFromStorage);
+      window.addEventListener('focus', syncStateFromStorage);
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden) syncStateFromStorage();
+      });
+
+      try {
+        state = readState();
+        renderRecords();
+        refreshFriendOptions();
+      } catch (error) {
+        nameInputs.forEach((input) => { input.disabled = true; });
+        buttons.forEach((button) => { button.disabled = true; });
+        showStorageError(error.message);
+        lockedNote.textContent = 'برای ثبت انتخاب، دروازه‌ی ذخیره‌سازی مرورگر باید باز باشد.';
+      }
+    })();
+  </script>
+</body>
+</html>
